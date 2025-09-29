@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Material Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Clean Registration Form Styles */
+        #register .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .clean-input {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 14px;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+        }
+
+        .clean-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: none;
+            background: white;
+        }
+
+        .clean-label {
+            font-weight: 500;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+
+        .clean-captcha {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .password-requirements {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+
+        .form-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 2rem 0;
+        }
+        
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --accent-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            padding: 5rem 0;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card {
+            transition: transform 0.2s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .material-card {
+            transition: transform 0.2s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: none;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .material-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .search-box input {
+            padding-left: 40px;
+            border-radius: 50px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .search-box input:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+        
+        .upload-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80') center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.2s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Project image hover effect */
+        .project-img-container {
+            overflow: hidden;
+            height: 200px;
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .material-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        /* Toast notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+        }
+        
+        /* User dropdown */
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+        }
+        
+        /* Dashboard styles */
+        .dashboard-card {
+            transition: transform 0.2s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Project Modal Styles */
+        .project-modal-img {
+            max-height: 300px;
+            object-fit: contain;
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .tech-badge {
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* Like button styles */
+        #modalLikeBtn:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        #modalLikeBtn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Loading spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .display-4 {
+                font-size: 2.5rem;
+            }
+            
+            .project-modal-img {
+                max-height: 200px;
+            }
+        }
+        
+        /* Comments section */
+        .comment {
+            border-left: 3px solid #0d6efd;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .comment-author {
+            font-weight: 600;
+        }
+        .comment-date {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div class="toast-container">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                This is a toast message.
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-open me-2"></i>StudyHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects"><i class="fas fa-project-diagram me-1"></i> Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#materials"><i class="fas fa-book me-1"></i> Materials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#upload"><i class="fas fa-upload me-1"></i> Upload</a>
+                    </li>
+                    <li class="nav-item dropdown" id="authDropdownContainer">
+                        <a class="nav-link dropdown-toggle" href="#" id="authDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user me-1"></i> Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="authDropdown" id="authDropdownMenu">
+                            <!-- Content will be populated by JavaScript based on login state -->
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center" id="home">
+        <div class="container hero-content">
+            <h1 class="display-4 fw-bold mb-4">Unlock Your Learning Potential</h1>
+            <p class="lead mb-5">Access thousands of projects and study materials shared by students worldwide</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#projects" class="btn btn-light btn-lg px-4 py-2">
+                    <i class="fas fa-search me-2"></i>Explore Resources
+                </a>
+                <a href="#upload" class="btn btn-outline-light btn-lg px-4 py-2">
+                    <i class="fas fa-share-alt me-2"></i>Share Your Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-graduation-cap feature-icon"></i>
+                        <h3 class="h4">Quality Resources</h3>
+                        <p class="text-muted">Curated collection of projects and study materials from top students and educators</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-users feature-icon"></i>
+                        <h3 class="h4">Community Driven</h3>
+                        <p class="text-muted">Join a growing community of learners sharing knowledge and collaborating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-rocket feature-icon"></i>
+                        <h3 class="h4">Boost Your Skills</h3>
+                        <p class="text-muted">Accelerate your learning with practical examples and real-world projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="container mb-5 py-5" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        
+        <div class="search-box mb-4">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" id="projectSearch" placeholder="Search projects...">
+        </div>
+        
+        <div class="row g-4" id="projectsContainer">
+            <!-- Projects will be loaded here dynamically -->
+            <div class="spinner-container">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-primary" id="viewAllProjects">View All Projects <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </section>
+
+    <!-- Project Details Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="projectModalLabel">Project Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="" class="project-modal-img mb-3" id="modalProjectImage" alt="Project Image">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-primary" id="modalProjectCategory"></span>
+                                <small class="text-muted" id="modalProjectDate"></small>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="" class="rounded-circle me-2" width="40" id="modalProjectAuthorAvatar" alt="Author">
+                                <div>
+                                    <h6 class="mb-0" id="modalProjectAuthor"></h6>
+                                    <small class="text-muted" id="modalProjectAuthorInfo"></small>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <i class="fas fa-download me-1"></i>
+                                    <small class="text-muted" id="modalProjectDownloads"></small>
+                                </div>
+                                <div>
+                                    <i class="fas fa-heart text-danger me-1"></i>
+                                    <small class="text-muted" id="modalProjectLikes"></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="modalProjectTitle"></h3>
+                            <p class="text-muted mb-4" id="modalProjectDescription"></p>
+                            <hr>
+                            <div class="mb-4">
+                                <h5>Project Features</h5>
+                                <ul class="list-group list-group-flush" id="modalProjectDetails">
+                                    <!-- Details will be added here -->
+                                </ul>
+                            </div>
+                            <div class="mb-4">
+                                <h5>Technologies Used</h5>
+                                <div id="modalProjectTechnologies">
+                                    <!-- Technologies will be added here -->
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h5>Tags</h5>
+                                <div id="modalProjectTags">
+                                    <!-- Tags will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <h5>Comments</h5>
+                            <div id="projectComments">
+                                <!-- Comments will be loaded here -->
+                                <div class="alert alert-info">No comments yet. Be the first to comment!</div>
+                            </div>
+                            <form id="addCommentForm" class="mt-3">
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="commentText" rows="3" placeholder="Add your comment..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Post Comment</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-outline-danger" id="modalLikeBtn">
+                        <i class="fas fa-heart me-2"></i>Like
+                    </button>
+                    <button type="button" class="btn btn-primary" id="modalDownloadBtn">
+                        <i class="fas fa-download me-2"></i>Download Project
+                    </button>
+                    <a href="#" class="btn btn-outline-primary" id="modalSourceCodeBtn" target="_blank">
+                        <i class="fas fa-code me-2"></i>View Source Code
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Materials Section -->
+    <section class="container mb-5 py-5 bg-light rounded-3" id="materials">
+        <h2 class="section-title">Study Materials</h2>
+        
+        <div class="search-box mb-4">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" id="materialSearch" placeholder="Search materials...">
+        </div>
+        
+        <div class="row g-4" id="materialsContainer">
+            <!-- Materials will be loaded here dynamically -->
+            <div class="spinner-container">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-primary" id="viewAllMaterials">Browse All Materials <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </section>
+
+    <!-- Upload Section (Only visible when logged in) -->
+    <section class="container mb-5 py-5" id="upload" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="upload-section">
+                    <h2 class="section-title text-center mb-4">Share Your Knowledge</h2>
+                    <form id="uploadForm">
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" id="uploadTitle" placeholder="Enter title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="uploadDescription" rows="4" placeholder="Enter description" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="uploadCategory" required>
+                                <option value="">Select category</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Business">Business</option>
+                                <option value="Science">Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tags (comma separated)</label>
+                            <input type="text" class="form-control" id="uploadTags" placeholder="e.g., java, algorithms, data-structures">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Upload File</label>
+                            <div class="input-group">
+                                <input type="file" class="form-control" id="uploadFile" required>
+                                <button class="btn btn-outline-secondary" type="button">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Supported formats: PDF, DOCX, PPTX, ZIP (Max 25MB)</small>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-upload me-2"></i> Upload Material
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section class="container mb-5 py-5" id="login">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h2 class="section-title text-center mb-4">Welcome Back!</h2>
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                                <div class="form-text text-end">
+                                    <a href="#" class="text-decoration-none" id="forgotPassword">Forgot password?</a>
+                                </div>
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                                </button>
+                            </div>
+                            <div class="text-center">
+                                <p class="mb-0">Don't have an account? <a href="#" class="text-primary text-decoration-none" id="showRegister">Register here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="container mb-5 py-5" id="register" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h2 class="section-title text-center mb-4">Create Your Account</h2>
+                        <form id="registrationForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" placeholder="Enter first name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" placeholder="Enter last name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="regEmail" placeholder="Enter email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="regPassword" placeholder="Create password" required>
+                                <div class="password-requirements mt-1">
+                                    Must be at least 8 characters with at least 1 number
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="regConfirmPassword" placeholder="Confirm password" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Institution</label>
+                                <input type="text" class="form-control" id="institution" placeholder="School/University (optional)">
+                            </div>
+                            <div class="mb-4 clean-captcha">
+                                <label class="clean-label">Human Verification</label>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span id="cleanCaptchaQuestion" class="me-2"></span>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="generateNewCleanCaptcha()">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                                <input type="text" class="form-control clean-input" id="cleanCaptchaInput" placeholder="Enter answer" required>
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i> Register
+                                </button>
+                            </div>
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account? <a href="#" class="text-primary text-decoration-none" id="showLogin">Login here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Only visible when logged in) -->
+    <section class="container mb-5 py-5" id="dashboard" style="display: none;">
+        <h2 class="section-title">My Dashboard</h2>
+        
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card dashboard-card text-white bg-primary h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="h4">My Uploads</h3>
+                                <h2 class="display-6" id="uploadCount">0</h2>
+                            </div>
+                            <i class="fas fa-cloud-upload-alt fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card text-white bg-success h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="h4">Downloads</h3>
+                                <h2 class="display-6" id="downloadCount">0</h2>
+                            </div>
+                            <i class="fas fa-download fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card text-white bg-warning h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="h4">Points</h3>
+                                <h2 class="display-6" id="pointsCount">0</h2>
+                            </div>
+                            <i class="fas fa-star fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h3 class="h4 mb-4">My Recent Uploads</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Downloads</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userUploadsTable">
+                            <!-- User uploads will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotPasswordForm">
+                        <div class="mb-3">
+                            <label for="resetEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="resetEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="h4 text-white mb-4">
+                        <i class="fas fa-book-open me-2"></i>StudyHub
+                    </h3>
+                    <p class="text-muted">The ultimate platform for students to share and access quality study materials and projects.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#home"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li class="mb-2"><a href="#projects"><i class="fas fa-chevron-right me-2"></i>Projects</a></li>
+                        <li class="mb-2"><a href="#materials"><i class="fas fa-chevron-right me-2"></i>Materials</a></li>
+                        <li class="mb-2"><a href="#upload"><i class="fas fa-chevron-right me-2"></i>Upload</a></li>
+                        <li class="mb-2"><a href="#login"><i class="fas fa-chevron-right me-2"></i>Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-white mb-4">Categories</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Computer Science</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Engineering</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Mathematics</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Business</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Science</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="text-white mb-4">Contact Us</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2 text-white"></i> 123 Education St, Learning City</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2 text-white"></i> contact@studyhub.com</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2 text-white"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2023 StudyHub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-muted">
+                        <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Application state
+        const appState = {
+            isLoggedIn: false,
+            currentUser: null,
+            projects: [
+                {
+                    id: 1,
+                    title: "E-Commerce Platform",
+                    description: "Full-featured online store with product catalog, cart, and payment integration. This project demonstrates modern web development practices with a responsive design and secure checkout process.",
+                    category: "Web Development",
+                    date: "2 days ago",
+                    author: "Shreyash Garud",
+                    authorAvatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                    authorInfo: "Computer Science Student at University of Technology",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    details: [
+                        "Complete product catalog with categories",
+                        "Shopping cart functionality",
+                        "User authentication system",
+                        "Payment gateway integration",
+                        "Admin dashboard for product management",
+                        "Responsive design for all devices"
+                    ],
+                    technologies: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "MongoDB", "Stripe API"],
+                    sourceCode: "https://github.com/example/ecommerce-platform",
+                    downloads: 128,
+                    likes: 42
+                },
+                {
+                    id: 2,
+                    title: "Student Management System",
+                    description: "Complete solution for managing student records, attendance, and grades. This desktop application helps educational institutions streamline their administrative tasks.",
+                    category: "Java",
+                    date: "1 week ago",
+                    author: "Prasad Rane",
+                    authorAvatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                    authorInfo: "Software Engineering Student at State College",
+                    image: "https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80",
+                    details: [
+                        "Student record management",
+                        "Attendance tracking system",
+                        "Grade calculation and reporting",
+                        "User roles (Admin, Teacher, Student)",
+                        "Data export to Excel",
+                        "Secure login system"
+                    ],
+                    technologies: ["Java", "JavaFX", "MySQL", "Hibernate", "JasperReports"],
+                    sourceCode: "https://github.com/example/student-management",
+                    downloads: 95,
+                    likes: 28
+                },
+                {
+                    id: 3,
+                    title: "Weather Forecast App",
+                    description: "Beautiful Flutter application showing real-time weather data with animations. This cross-platform mobile app provides accurate weather forecasts with a visually appealing interface.",
+                    category: "Mobile App",
+                    date: "3 days ago",
+                    author: "Hitesh Ghuge",
+                    authorAvatar: "https://randomuser.me/api/portraits/men/75.jpg",
+                    authorInfo: "Mobile Developer & Computer Science Graduate",
+                    image: "https://images.unsplash.com/photo-1492011221367-f47e3ccd77a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    details: [
+                        "Real-time weather data",
+                        "5-day forecast",
+                        "Location-based weather",
+                        "Beautiful animated UI",
+                        "Dark/light mode",
+                        "Weather alerts"
+                    ],
+                    technologies: ["Flutter", "Dart", "OpenWeatherMap API", "Firebase", "BLoC Pattern"],
+                    sourceCode: "https://github.com/example/weather-app",
+                    downloads: 210,
+                    likes: 87
+                }
+            ],
+            materials: [
+                {
+                    id: 1,
+                    title: "Data Structures Guide",
+                    description: "Comprehensive notes covering all major data structures with implementation examples.",
+                    category: "Computer Science",
+                    type: "PDF",
+                    pages: "150 pages",
+                    icon: "file-pdf",
+                    iconColor: "text-danger",
+                    downloads: 245
+                },
+                {
+                    id: 2,
+                    title: "SQL Mastery",
+                    description: "Complete guide to SQL queries, normalization, and database design principles.",
+                    category: "Database",
+                    type: "DOCX",
+                    pages: "85 pages",
+                    icon: "file-word",
+                    iconColor: "text-primary",
+                    downloads: 189
+                },
+                {
+                    id: 3,
+                    title: "Web Dev Cheat Sheet",
+                    description: "Quick reference for HTML, CSS, and JavaScript with code snippets.",
+                    category: "Web Dev",
+                    type: "HTML",
+                    pages: "Interactive",
+                    icon: "file-code",
+                    iconColor: "text-success",
+                    downloads: 312
+                }
+            ],
+            users: [
+                {
+                    id: 1,
+                    firstName: "John",
+                    lastName: "Doe",
+                    email: "john@example.com",
+                    password: "password123",
+                    institution: "University of Technology",
+                    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                    uploads: [1],
+                    downloads: [2, 3],
+                    points: 150,
+                    likedProjects: []
+                },
+                {
+                    id: 2,
+                    firstName: "Jane",
+                    lastName: "Smith",
+                    email: "jane@example.com",
+                    password: "password123",
+                    institution: "State College",
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                    uploads: [2],
+                    downloads: [1, 3],
+                    points: 200,
+                    likedProjects: []
+                }
+            ]
+        };
+
+        // DOM elements
+        const elements = {
+            loginSection: document.getElementById('login'),
+            registerSection: document.getElementById('register'),
+            uploadSection: document.getElementById('upload'),
+            dashboardSection: document.getElementById('dashboard'),
+            authDropdownContainer: document.getElementById('authDropdownContainer'),
+            authDropdownMenu: document.getElementById('authDropdownMenu'),
+            projectsContainer: document.getElementById('projectsContainer'),
+            materialsContainer: document.getElementById('materialsContainer'),
+            userUploadsTable: document.getElementById('userUploadsTable'),
+            uploadCount: document.getElementById('uploadCount'),
+            downloadCount: document.getElementById('downloadCount'),
+            pointsCount: document.getElementById('pointsCount'),
+            loginForm: document.getElementById('loginForm'),
+            registrationForm: document.getElementById('registrationForm'),
+            uploadForm: document.getElementById('uploadForm'),
+            projectSearch: document.getElementById('projectSearch'),
+            materialSearch: document.getElementById('materialSearch'),
+            showRegister: document.getElementById('showRegister'),
+            showLogin: document.getElementById('showLogin'),
+            forgotPassword: document.getElementById('forgotPassword'),
+            forgotPasswordModal: new bootstrap.Modal(document.getElementById('forgotPasswordModal')),
+            forgotPasswordForm: document.getElementById('forgotPasswordForm'),
+            viewAllProjects: document.getElementById('viewAllProjects'),
+            viewAllMaterials: document.getElementById('viewAllMaterials'),
+            toast: new bootstrap.Toast(document.getElementById('liveToast')),
+            projectModal: new bootstrap.Modal(document.getElementById('projectModal')),
+            modalDownloadBtn: document.getElementById('modalDownloadBtn'),
+            modalLikeBtn: document.getElementById('modalLikeBtn'),
+            modalSourceCodeBtn: document.getElementById('modalSourceCodeBtn')
+        };
+
+        // Initialize the application
+        function initApp() {
+            // Check if user is logged in (from localStorage)
+            const loggedInUser = localStorage.getItem('studyHubUser');
+            if (loggedInUser) {
+                appState.isLoggedIn = true;
+                appState.currentUser = JSON.parse(loggedInUser);
+            }
+            
+            // Render UI based on login state
+            updateUI();
+            
+            // Load projects and materials
+            loadProjects();
+            loadMaterials();
+            
+            // Initialize event listeners
+            setupEventListeners();
+            
+            // Generate CAPTCHA
+            generateCleanCaptcha();
+        }
+
+        // Update UI based on login state
+        function updateUI() {
+            if (appState.isLoggedIn) {
+                // User is logged in
+                elements.loginSection.style.display = 'none';
+                elements.registerSection.style.display = 'none';
+                elements.uploadSection.style.display = 'block';
+                elements.dashboardSection.style.display = 'block';
+                
+                // Update auth dropdown
+                elements.authDropdownMenu.innerHTML = `
+                    <li><a class="dropdown-item" href="#dashboard"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+                    <li><a class="dropdown-item" href="#upload"><i class="fas fa-upload me-2"></i> Upload</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                `;
+                
+                // Update user info in dropdown
+                const dropdownToggle = elements.authDropdownContainer.querySelector('.nav-link');
+                dropdownToggle.innerHTML = `
+                    <img src="${appState.currentUser.avatar}" class="user-avatar" alt="User">
+                    ${appState.currentUser.firstName}
+                `;
+                
+                // Load user dashboard data
+                loadDashboardData();
+            } else {
+                // User is not logged in
+                elements.loginSection.style.display = 'block';
+                elements.registerSection.style.display = 'none';
+                elements.uploadSection.style.display = 'none';
+                elements.dashboardSection.style.display = 'none';
+                
+                // Update auth dropdown
+                elements.authDropdownMenu.innerHTML = `
+                    <li><a class="dropdown-item" href="#login"><i class="fas fa-sign-in-alt me-2"></i> Login</a></li>
+                    <li><a class="dropdown-item" href="#" id="showRegisterDropdown"><i class="fas fa-user-plus me-2"></i> Register</a></li>
+                `;
+                
+                // Reset dropdown toggle
+                const dropdownToggle = elements.authDropdownContainer.querySelector('.nav-link');
+                dropdownToggle.innerHTML = `<i class="fas fa-user me-1"></i> Account`;
+            }
+        }
+
+        // Load projects into the UI
+        function loadProjects(filter = '') {
+            elements.projectsContainer.innerHTML = '';
+            
+            const filteredProjects = appState.projects.filter(project => 
+                project.title.toLowerCase().includes(filter.toLowerCase()) || 
+                project.description.toLowerCase().includes(filter.toLowerCase()) ||
+                project.category.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            filteredProjects.forEach((project, index) => {
+                const projectCard = document.createElement('div');
+                projectCard.className = `col-lg-4 col-md-6`;
+                projectCard.innerHTML = `
+                    <div class="card material-card h-100">
+                        <div class="project-img-container">
+                            <img src="${project.image}" class="project-img" alt="${project.title}">
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-${getCategoryColor(project.category)}">${project.category}</span>
+                                <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${project.date}</small>
+                            </div>
+                            <h5 class="card-title">${project.title}</h5>
+                            <p class="card-text text-muted">${truncateText(project.description, 100)}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <img src="${project.authorAvatar}" class="rounded-circle me-2" width="30" alt="User">
+                                    <small>${project.author}</small>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary" data-project-id="${project.id}">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                elements.projectsContainer.appendChild(projectCard);
+            });
+            
+            // Add event listeners to project buttons
+            document.querySelectorAll('[data-project-id]').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const projectId = parseInt(this.getAttribute('data-project-id'));
+                    viewProject(projectId);
+                });
+            });
+        }
+
+        // View project details in modal
+        function viewProject(projectId) {
+            const project = appState.projects.find(p => p.id === projectId);
+            if (!project) return;
+            
+            // Set modal content
+            document.getElementById('modalProjectTitle').textContent = project.title;
+            document.getElementById('modalProjectDescription').textContent = project.description;
+            document.getElementById('modalProjectCategory').textContent = project.category;
+            document.getElementById('modalProjectDate').textContent = project.date;
+            document.getElementById('modalProjectImage').src = project.image;
+            document.getElementById('modalProjectAuthor').textContent = project.author;
+            document.getElementById('modalProjectAuthorInfo').textContent = project.authorInfo;
+            document.getElementById('modalProjectAuthorAvatar').src = project.authorAvatar;
+            document.getElementById('modalProjectDownloads').textContent = `${project.downloads} Downloads`;
+            document.getElementById('modalProjectLikes').textContent = project.likes;
+            
+            // Set project details
+            const detailsList = document.getElementById('modalProjectDetails');
+            detailsList.innerHTML = '';
+            project.details.forEach(detail => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item';
+                li.innerHTML = `<i class="fas fa-check-circle text-success me-2"></i>${detail}`;
+                detailsList.appendChild(li);
+            });
+            
+            // Set technologies
+            const technologiesContainer = document.getElementById('modalProjectTechnologies');
+            technologiesContainer.innerHTML = '';
+            project.technologies.forEach(tech => {
+                const badge = document.createElement('span');
+                badge.className = 'badge bg-light text-dark me-2 mb-2';
+                badge.textContent = tech;
+                technologiesContainer.appendChild(badge);
+            });
+            
+            // Update download button with actual project ID
+            elements.modalDownloadBtn.setAttribute('data-project-id', project.id);
+            
+            // Update source code button if available
+            if (project.sourceCode) {
+                elements.modalSourceCodeBtn.href = project.sourceCode;
+                elements.modalSourceCodeBtn.style.display = 'inline-block';
+            } else {
+                elements.modalSourceCodeBtn.style.display = 'none';
+            }
+            
+            // Show the modal
+            elements.projectModal.show();
+        }
+
+        // Like a project
+        function likeProject(projectId) {
+            if (!appState.isLoggedIn) {
+                showToast('Login Required', 'Please login to like projects', 'warning');
+                return;
+            }
+
+            const project = appState.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            // Check if user already liked this project
+            const user = appState.currentUser;
+            if (user.likedProjects.includes(projectId)) {
+                showToast('Already Liked', 'You already liked this project', 'info');
+                return;
+            }
+
+            project.likes++;
+            user.likedProjects.push(projectId);
+            updateUserInStorage();
+            
+            // Update the likes count in the modal
+            document.getElementById('modalProjectLikes').textContent = project.likes;
+            
+            // Change button appearance to show it's liked
+            elements.modalLikeBtn.classList.remove('btn-outline-danger');
+            elements.modalLikeBtn.classList.add('btn-danger');
+            elements.modalLikeBtn.innerHTML = '<i class="fas fa-heart me-2"></i>Liked';
+            
+            showToast('Liked!', `You liked ${project.title}`, 'success');
+            
+            // In a real app, you would save this to the server
+            console.log(`Project ${projectId} liked - total likes: ${project.likes}`);
+        }
+
+        // Download project
+        function downloadProject(projectId) {
+            if (!appState.isLoggedIn) {
+                showToast('Login Required', 'Please login to download projects', 'warning');
+                elements.projectModal.hide();
+                document.querySelector('#login').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            
+            const project = appState.projects.find(p => p.id === projectId);
+            if (!project) return;
+            
+            // Add to user's downloads if not already there
+            if (!appState.currentUser.downloads.includes(projectId)) {
+                appState.currentUser.downloads.push(projectId);
+                appState.currentUser.points += 15;
+                updateUserInStorage();
+                loadDashboardData();
+            }
+            
+            showToast('Download Started', `Downloading: ${project.title}`, 'success');
+            elements.projectModal.hide();
+            
+            // In a real app, this would initiate a file download
+            console.log('Downloading project:', project);
+        }
+
+        // Load materials into the UI
+        function loadMaterials(filter = '') {
+            elements.materialsContainer.innerHTML = '';
+            
+            const filteredMaterials = appState.materials.filter(material => 
+                material.title.toLowerCase().includes(filter.toLowerCase()) || 
+                material.description.toLowerCase().includes(filter.toLowerCase()) ||
+                material.category.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            filteredMaterials.forEach((material, index) => {
+                const materialCard = document.createElement('div');
+                materialCard.className = `col-lg-4 col-md-6`;
+                materialCard.innerHTML = `
+                    <div class="card material-card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-${material.icon} material-badge ${material.iconColor}"></i>
+                            <span class="badge bg-${getCategoryColor(material.category)} mb-2">${material.category}</span>
+                            <h5 class="card-title">${material.title}</h5>
+                            <p class="card-text text-muted">${material.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted"><i class="fas fa-file-${material.icon.split('-')[1]} me-1"></i> ${material.type}</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-book-open me-1"></i> ${material.pages}</small>
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline-primary" data-material-id="${material.id}">Download</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                elements.materialsContainer.appendChild(materialCard);
+            });
+            
+            // Add event listeners to material buttons
+            document.querySelectorAll('[data-material-id]').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const materialId = parseInt(this.getAttribute('data-material-id'));
+                    downloadMaterial(materialId);
+                });
+            });
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            if (!appState.isLoggedIn) return;
+            
+            const user = appState.currentUser;
+            
+            // Update counts
+            elements.uploadCount.textContent = user.uploads.length;
+            elements.downloadCount.textContent = user.downloads.length;
+            elements.pointsCount.textContent = user.points;
+            
+            // Load user uploads
+            elements.userUploadsTable.innerHTML = '';
+            
+            user.uploads.forEach(uploadId => {
+                const material = appState.materials.find(m => m.id === uploadId);
+                if (material) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${material.title}</td>
+                        <td>${material.type}</td>
+                        <td>${material.category}</td>
+                        <td>${Math.floor(Math.random() * 7) + 1} days ago</td>
+                        <td>${material.downloads}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </td>
+                    `;
+                    elements.userUploadsTable.appendChild(row);
+                }
+            });
+        }
+
+        // Download material
+        function downloadMaterial(materialId) {
+            if (!appState.isLoggedIn) {
+                showToast('Login Required', 'Please login to download materials', 'warning');
+                document.querySelector('#login').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            
+            const material = appState.materials.find(m => m.id === materialId);
+            if (!material) return;
+            
+            // Add to user's downloads if not already there
+            if (!appState.currentUser.downloads.includes(materialId)) {
+                appState.currentUser.downloads.push(materialId);
+                appState.currentUser.points += 10;
+                updateUserInStorage();
+                loadDashboardData();
+            }
+            
+            showToast('Download Started', `Downloading: ${material.title}`, 'success');
+            
+            // In a real app, this would initiate a file download
+            console.log('Downloading material:', material);
+        }
+
+        // Upload material
+        function uploadMaterial(title, description, category, file) {
+            if (!appState.isLoggedIn) return;
+            
+            // Generate new material ID
+            const newId = appState.materials.length > 0 ? 
+                Math.max(...appState.materials.map(m => m.id)) + 1 : 1;
+            
+            // Determine file type
+            let fileType = 'Unknown';
+            let fileIcon = 'file';
+            if (file.name.endsWith('.pdf')) {
+                fileType = 'PDF';
+                fileIcon = 'file-pdf';
+            } else if (file.name.endsWith('.docx')) {
+                fileType = 'DOCX';
+                fileIcon = 'file-word';
+            } else if (file.name.endsWith('.pptx')) {
+                fileType = 'PPTX';
+                fileIcon = 'file-powerpoint';
+            } else if (file.name.endsWith('.zip')) {
+                fileType = 'ZIP';
+                fileIcon = 'file-archive';
+            }
+            
+            // Create new material
+            const newMaterial = {
+                id: newId,
+                title,
+                description,
+                category,
+                type: fileType,
+                pages: Math.floor(Math.random() * 100) + 50 + ' pages',
+                icon: fileIcon,
+                iconColor: fileIcon === 'file-pdf' ? 'text-danger' : 
+                          fileIcon === 'file-word' ? 'text-primary' : 
+                          fileIcon === 'file-powerpoint' ? 'text-warning' : 
+                          fileIcon === 'file-code' ? 'text-success' : 'text-secondary',
+                downloads: 0
+            };
+            
+            // Add to materials array
+            appState.materials.unshift(newMaterial);
+            
+            // Add to user's uploads
+            appState.currentUser.uploads.unshift(newId);
+            appState.currentUser.points += 50;
+            updateUserInStorage();
+            
+            // Update UI
+            loadMaterials();
+            loadDashboardData();
+            
+            showToast('Upload Successful', 'Your material has been uploaded', 'success');
+            
+            // In a real app, this would upload the file to a server
+            console.log('Uploading file:', file);
+        }
+
+        // Login user
+        function loginUser(email, password) {
+            const user = appState.users.find(u => u.email === email && u.password === password);
+            if (!user) {
+                showToast('Login Failed', 'Invalid email or password', 'danger');
+                return false;
+            }
+            
+            appState.isLoggedIn = true;
+            appState.currentUser = { ...user };
+            
+            // Save user to localStorage
+            localStorage.setItem('studyHubUser', JSON.stringify(appState.currentUser));
+            
+            // Update UI
+            updateUI();
+            
+            showToast('Welcome Back', `Hello ${user.firstName}!`, 'success');
+            
+            // Scroll to dashboard
+            document.querySelector('#dashboard').scrollIntoView({ behavior: 'smooth' });
+            
+            return true;
+        }
+
+        // Register user
+        function registerUser(firstName, lastName, email, password, institution) {
+            // Check if email already exists
+            if (appState.users.some(u => u.email === email)) {
+                showToast('Registration Failed', 'Email already in use', 'danger');
+                return false;
+            }
+            
+            // Generate new user ID
+            const newId = appState.users.length > 0 ? 
+                Math.max(...appState.users.map(u => u.id)) + 1 : 1;
+            
+            // Create new user
+            const newUser = {
+                id: newId,
+                firstName,
+                lastName,
+                email,
+                password,
+                institution: institution || '',
+                avatar: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`,
+                uploads: [],
+                downloads: [],
+                points: 0,
+                likedProjects: []
+            };
+            
+            // Add to users array
+            appState.users.push(newUser);
+            
+            // Set as current user and log in
+            appState.isLoggedIn = true;
+            appState.currentUser = newUser;
+            
+            // Save user to localStorage
+            localStorage.setItem('studyHubUser', JSON.stringify(newUser));
+            
+            // Update UI
+            updateUI();
+            
+            showToast('Welcome!', `Account created for ${firstName}`, 'success');
+            
+            // Scroll to dashboard
+            document.querySelector('#dashboard').scrollIntoView({ behavior: 'smooth' });
+            
+            return true;
+        }
+
+        // Logout user
+        function logoutUser() {
+            appState.isLoggedIn = false;
+            appState.currentUser = null;
+            localStorage.removeItem('studyHubUser');
+            updateUI();
+            showToast('Logged Out', 'You have been successfully logged out', 'info');
+            document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update user in localStorage
+        function updateUserInStorage() {
+            if (appState.isLoggedIn && appState.currentUser) {
+                localStorage.setItem('studyHubUser', JSON.stringify(appState.currentUser));
+            }
+        }
+
+        // Show toast notification
+        function showToast(title, message, type = 'info') {
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // Set title and message
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            // Set color based on type
+            const toastElement = document.getElementById('liveToast');
+            toastElement.classList.remove('bg-primary', 'bg-success', 'bg-danger', 'bg-warning', 'bg-info');
+            
+            switch(type) {
+                case 'success':
+                    toastElement.classList.add('bg-success');
+                    break;
+                case 'danger':
+                    toastElement.classList.add('bg-danger');
+                    break;
+                case 'warning':
+                    toastElement.classList.add('bg-warning');
+                    break;
+                case 'info':
+                    toastElement.classList.add('bg-info');
+                    break;
+                default:
+                    toastElement.classList.add('bg-primary');
+            }
+            
+            // Show the toast
+            elements.toast.show();
+        }
+
+        // Generate CAPTCHA
+        function generateCleanCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const operators = ['+', '-', '*'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let question = '';
+            let answer = 0;
+            
+            switch(operator) {
+                case '+':
+                    question = `${num1} + ${num2}`;
+                    answer = num1 + num2;
+                    break;
+                case '-':
+                    question = `${num1} - ${num2}`;
+                    answer = num1 - num2;
+                    break;
+                case '*':
+                    question = `${num1} × ${num2}`;
+                    answer = num1 * num2;
+                    break;
+            }
+            
+            document.getElementById('cleanCaptchaQuestion').textContent = question;
+            document.getElementById('cleanCaptchaInput').setAttribute('data-answer', answer);
+        }
+
+        // Generate new CAPTCHA
+        function generateNewCleanCaptcha() {
+            generateCleanCaptcha();
+            document.getElementById('cleanCaptchaInput').value = '';
+        }
+
+        // Validate CAPTCHA
+        function validateCleanCaptcha() {
+            const userAnswer = document.getElementById('cleanCaptchaInput').value;
+            const correctAnswer = document.getElementById('cleanCaptchaInput').getAttribute('data-answer');
+            
+            return parseInt(userAnswer) === parseInt(correctAnswer);
+        }
+
+        // Get category color
+        function getCategoryColor(category) {
+            const categories = {
+                'Web Development': 'primary',
+                'Java': 'danger',
+                'Mobile App': 'info',
+                'Desktop App': 'secondary',
+                'Artificial Intelligence': 'success',
+                'Computer Science': 'primary',
+                'Database': 'warning',
+                'Web Dev': 'info',
+                'Mathematics': 'danger',
+                'Business': 'success',
+                'Science': 'warning'
+            };
+            
+            return categories[category] || 'dark';
+        }
+
+        // Truncate text
+        function truncateText(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength) + '...';
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            elements.loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                loginUser(email, password);
+            });
+            
+            // Registration form
+            elements.registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate CAPTCHA
+                if (!validateCleanCaptcha()) {
+                    showToast('CAPTCHA Failed', 'Please solve the CAPTCHA correctly', 'danger');
+                    return;
+                }
+                
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('regEmail').value;
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+                const institution = document.getElementById('institution').value;
+                
+                // Validate password
+                if (password !== confirmPassword) {
+                    showToast('Registration Failed', 'Passwords do not match', 'danger');
+                    return;
+                }
+                
+                if (password.length < 8 || !/\d/.test(password)) {
+                    showToast('Registration Failed', 'Password must be at least 8 characters with at least 1 number', 'danger');
+                    return;
+                }
+                
+                registerUser(firstName, lastName, email, password, institution);
+            });
+            
+            // Upload form
+            elements.uploadForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('uploadTitle').value;
+                const description = document.getElementById('uploadDescription').value;
+                const category = document.getElementById('uploadCategory').value;
+                const file = document.getElementById('uploadFile').files[0];
+                
+                if (!file) {
+                    showToast('Upload Failed', 'Please select a file to upload', 'danger');
+                    return;
+                }
+                
+                uploadMaterial(title, description, category, file);
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Forgot password
+            elements.forgotPassword.addEventListener('click', function(e) {
+                e.preventDefault();
+                elements.forgotPasswordModal.show();
+            });
+            
+            // Forgot password form
+            elements.forgotPasswordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('resetEmail').value;
+                
+                // In a real app, this would send a reset link to the email
+                showToast('Reset Link Sent', `If ${email} is registered, you'll receive a reset link`, 'info');
+                elements.forgotPasswordModal.hide();
+                this.reset();
+            });
+            
+            // Toggle between login and register
+            elements.showRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                elements.loginSection.style.display = 'none';
+                elements.registerSection.style.display = 'block';
+                generateCleanCaptcha();
+                document.querySelector('#register').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            elements.showLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                elements.registerSection.style.display = 'none';
+                elements.loginSection.style.display = 'block';
+                document.querySelector('#login').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Search functionality
+            elements.projectSearch.addEventListener('input', function() {
+                loadProjects(this.value);
+            });
+            
+            elements.materialSearch.addEventListener('input', function() {
+                loadMaterials(this.value);
+            });
+            
+            // View all buttons
+            elements.viewAllProjects.addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Feature Coming Soon', 'All projects view will be available in the next update', 'info');
+            });
+            
+            elements.viewAllMaterials.addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Feature Coming Soon', 'All materials view will be available in the next update', 'info');
+            });
+            
+            // Project modal download button
+            elements.modalDownloadBtn.addEventListener('click', function() {
+                const projectId = parseInt(this.getAttribute('data-project-id'));
+                downloadProject(projectId);
+            });
+            
+            // Project modal like button
+            elements.modalLikeBtn.addEventListener('click', function() {
+                const projectId = parseInt(elements.modalDownloadBtn.getAttribute('data-project-id'));
+                likeProject(projectId);
+            });
+            
+            // Logout button (dynamically added)
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.id === 'logoutBtn') {
+                    e.preventDefault();
+                    logoutUser();
+                }
+                
+                if (e.target && e.target.id === 'showRegisterDropdown') {
+                    e.preventDefault();
+                    elements.loginSection.style.display = 'none';
+                    elements.registerSection.style.display = 'block';
+                    generateCleanCaptcha();
+                    document.querySelector('#register').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Close dropdown
+                    const dropdown = bootstrap.Dropdown.getInstance(elements.authDropdown);
+                    if (dropdown) dropdown.hide();
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
